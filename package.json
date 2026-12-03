@@ -1,0 +1,35 @@
+{
+  "name": "kairo-pachinko",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c gold,cyan \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:server": "npm --workspace=@kairo/server run dev",
+    "dev:web": "npm --workspace=@kairo/web run dev",
+    "build": "npm --workspace=@kairo/shared run build && npm --workspace=@kairo/game-config run build && npm --workspace=@kairo/server run build && npm --workspace=@kairo/web run build",
+    "start": "npm --workspace=@kairo/server run start",
+    "test": "npm --workspace=@kairo/server run test",
+    "typecheck": "npm --workspace=@kairo/shared run typecheck && npm --workspace=@kairo/game-config run typecheck && npm --workspace=@kairo/server run typecheck && npm --workspace=@kairo/web run typecheck",
+    "postinstall": "prisma generate --schema=prisma/schema.prisma",
+    "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate deploy --schema=prisma/schema.prisma",
+    "prisma:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prisma": "6.19.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
